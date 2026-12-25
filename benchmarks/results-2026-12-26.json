@@ -1,0 +1,137 @@
+{
+  "generated_at": "2026-12-26 01:09:21",
+  "environment": {
+    "platform": "Windows 11",
+    "machine": "AMD64",
+    "python": "3.12.3",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "cpu_count": 12,
+    "ibi_version": "0.1.0",
+    "ollama": "0.33.1",
+    "num_ctx": 2048,
+    "num_predict": 200
+  },
+  "results": {
+    "process_rss_after_import_mb": 39.0,
+    "router": {
+      "prompt": "What time is it?",
+      "runs": 6,
+      "times_ms": [
+        30.9,
+        17.2,
+        27.7,
+        20.9,
+        15.4,
+        16.2
+      ],
+      "median_ms": 19.05,
+      "min_ms": 15.4,
+      "max_ms": 30.9,
+      "sample_reply": "It's 1:09 AM on Saturday, 26 December 2026."
+    },
+    "llm": {
+      "model": "qwen2.5:1.5b",
+      "prompt": "In one short sentence, what is a local-first assistant?",
+      "loaded_before_cold_run": [],
+      "cold_seconds": 15.01,
+      "cold_reply_seconds": 15.01,
+      "cold_load_seconds": 3.75,
+      "cold_tokens": 22,
+      "cold_tokens_per_sec": 14.1,
+      "loaded_after_cold_run": [
+        {
+          "name": "qwen2.5:1.5b",
+          "size_mb": 1109.2,
+          "vram_mb": 0.0,
+          "context": 2048
+        }
+      ],
+      "warm_runs": [
+        {
+          "seconds": 2.27,
+          "tokens": 24,
+          "tokens_per_sec": 11.8
+        },
+        {
+          "seconds": 2.09,
+          "tokens": 22,
+          "tokens_per_sec": 11.5
+        },
+        {
+          "seconds": 2.31,
+          "tokens": 23,
+          "tokens_per_sec": 10.9
+        }
+      ],
+      "warm_median_seconds": 2.27,
+      "warm_median_tokens_per_sec": 11.5,
+      "sample_reply": "A local-first assistant is a tool that operates entirely on your local computer without needing to connect to the internet."
+    },
+    "ollama_loaded_while_llm_warm": [
+      {
+        "name": "qwen2.5:1.5b",
+        "size_mb": 1109.2,
+        "vram_mb": 0.0,
+        "context": 2048
+      }
+    ],
+    "process_rss_after_llm_mb": 39.0,
+    "rag": {
+      "documents_created": 40,
+      "source_bytes": 123810,
+      "index_seconds": 0.485,
+      "files_indexed": 40,
+      "chunks_added": 160,
+      "files_failed": 0,
+      "stats_after_index": {
+        "documents": 40,
+        "chunks": 160,
+        "embeddings": 0,
+        "roots": [
+          "C:\\Users\\User\\AppData\\Local\\Temp\\ibi-bench-uw18_n7i\\documents"
+        ],
+        "fts": true,
+        "embeddings_enabled": false
+      },
+      "search_queries": [
+        "water the tomatoes compost",
+        "project budget travel receipt",
+        "onboarding laptop mentor",
+        "release test suite changelog",
+        "local document search index"
+      ],
+      "search_times_ms": [
+        2.2,
+        1.7,
+        1.4,
+        1.4,
+        4.2
+      ],
+      "search_median_ms": 1.7,
+      "hit_counts": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "first_hit_title": "note-00-garden",
+      "fts5_enabled": true
+    },
+    "process_rss_after_rag_mb": 39.7,
+    "embeddings": {
+      "skipped": "embedding model 'nomic-embed-text' is not pulled"
+    },
+    "speech": {
+      "tts_backend": "sapi",
+      "tts_seconds": 1.71,
+      "tts_wav_bytes": 148836,
+      "stt_cold_seconds": 4.93,
+      "stt_warm_seconds": 1.11,
+      "stt_model": "tiny.en",
+      "stt_heard": "The quick brown fox jumps over the lazy dog.",
+      "stt_matches_source": true
+    },
+    "process_rss_after_speech_mb": 129.1
+  }
+}

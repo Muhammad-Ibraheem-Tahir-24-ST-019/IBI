@@ -1,0 +1,59 @@
+name: Feature request
+description: Suggest a new capability or an improvement to an existing one.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        IBI aims to stay small and fast on modest hardware (integrated graphics, 16 GB RAM or less).
+        Please describe the problem first, then the solution you have in mind.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What are you trying to do today, and what gets in the way?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should IBI do? Mention any alternatives you considered.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of IBI would this touch?
+      options:
+        - Web UI (ibi serve)
+        - CLI (ask / chat / voice / index / search / models)
+        - Models and providers (Ollama, OpenAI-compatible)
+        - Tools and permissions (files, terminal, desktop, browser)
+        - Document search / RAG
+        - Speech (STT / TTS)
+        - MCP server or MCP client
+        - Plugins
+        - Companion browser extension
+        - Desktop widget
+        - Documentation or installation
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Hardware and offline considerations
+      description: Does it work offline? Does it need new dependencies, a GPU, or an extra AI model in memory?
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to work on a pull request for this.
+          required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/IBI/security/advisories/new
+    about: Please report security problems privately, not as a public issue. See SECURITY.md.
+  - name: Questions and ideas
+    url: https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/IBI/discussions
+    about: Ask questions, share setups or suggest ideas in Discussions.
