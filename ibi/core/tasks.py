@@ -224,8 +224,8 @@ class TaskQueue:
                 status, stored_output, error = "done", result.text(8000), ""
             else:
                 status, stored_output, error = "failed", result.output[:4000], (result.error or "failed")[:1000]
-            self.db.update_task(tid, status=status, result=stored_output, error=error, finished_at=utcnow())
-            task = self.db.get_task(tid) or task
+            # The thread message is written before the terminal status, so anyone who
+            # waits for the task to finish already sees the message in the conversation.
             if status == "done":
                 self._append_conversation_message(
                     task,
@@ -238,6 +238,8 @@ class TaskQueue:
                     f"Action failed: {error}",
                     {"task_id": tid, "kind": "task_result", "tool": task["tool"], "error": True},
                 )
+            self.db.update_task(tid, status=status, result=stored_output, error=error, finished_at=utcnow())
+            task = self.db.get_task(tid) or task
             self._publish(task)
         finally:
             with self._lock:

@@ -4,9 +4,9 @@ IBI is pre-1.0 and maintained by one person, so this roadmap is a statement of p
 
 The guiding constraint for every item: **it must make IBI better on a 16 GB, CPU-only, 5th-generation i7 machine**, and it must be testable there. Features that only shine on a GPU, need a cloud account, or add a dependency without a measured benefit are out of scope.
 
-## Where 0.1.0 stands
+## Where 0.1.x stands
 
-0.1.0 is the first public release: a standard-library-only core, a local web UI, 32 permissioned tools, local and OpenAI-compatible model providers, offline speech (faster-whisper STT, SAPI/Piper/espeak-ng TTS), document indexing with BM25 search, MCP server and client, plugins, a Tk widget, a Chrome MV3 companion extension, Windows and Linux install scripts, and a 270-test suite. See [CHANGELOG.md](CHANGELOG.md) for the full list and [docs/codex-for-open-source.md](docs/codex-for-open-source.md) for the honest verified / not-verified split.
+0.1.0 is the first public release and 0.1.1 a small patch on top of it: a standard-library-only core, a local web UI, 32 permissioned tools, local and OpenAI-compatible model providers, offline speech (faster-whisper STT, SAPI/Piper/espeak-ng TTS), document indexing with BM25 search, MCP server and client, plugins, a Tk widget, a Chrome MV3 companion extension, Windows and Linux install scripts, and a 271-test suite. See [CHANGELOG.md](CHANGELOG.md) for the full list and [docs/codex-for-open-source.md](docs/codex-for-open-source.md) for the honest verified / not-verified split.
 
 ## 0.1.x — stabilise
 

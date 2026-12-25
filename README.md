@@ -10,7 +10,7 @@
 
 IBI is an independent rewrite of the MIT-licensed [S.A.R.A](UPSTREAM.md) assistant, rebuilt from scratch around a pluggable core that runs on a 5th-generation Intel Core i7 with 16 GB RAM and no dedicated GPU. The core is pure Python standard library; speech, browser automation and PDF reading are optional extras that are imported only when used.
 
-> **Project status:** 0.1.0 — first public release, solo-maintained. Everything in the "Verified" list below was exercised on real hardware; everything not verified is listed under [Known limitations](#known-limitations). Nothing here is claimed to work unless it was tested.
+> **Project status:** 0.1.x — first public release series (current: 0.1.1), solo-maintained. Everything in the "Verified" list below was exercised on real hardware; everything not verified is listed under [Known limitations](#known-limitations). Nothing here is claimed to work unless it was tested.
 
 ## Features
 

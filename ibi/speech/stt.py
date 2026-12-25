@@ -22,7 +22,7 @@ def whisper_available() -> tuple[bool, str]:
 
         return True, str(getattr(faster_whisper, "__version__", "installed"))
     except Exception as exc:
-        return False, f'not installed ({exc}); run: pip install "ibi-assistant[speech]"'
+        return False, f'not installed ({exc}); install faster-whisper with: pip install "ibi-assistant[speech]"'
 
 
 class WhisperSTT:
