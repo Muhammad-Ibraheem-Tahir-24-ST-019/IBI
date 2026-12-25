@@ -104,6 +104,24 @@ def test_enqueue_runs_in_background(services):
     assert services.tasks.history(limit=5)[0]["tool"] == "time_now"
 
 
+def test_task_result_is_in_conversation_when_status_turns_terminal(services, monkeypatch):
+    conv = services.db.create_conversation()
+    original_update = services.db.update_task
+    seen: dict = {}
+
+    def spy(task_id, **fields):
+        if fields.get("status") in ("done", "failed") and "messages" not in seen:
+            seen["messages"] = services.db.list_messages(conv["id"])
+        return original_update(task_id, **fields)
+
+    monkeypatch.setattr(services.db, "update_task", spy)
+    task = services.tasks.enqueue("time_now", {}, conversation_id=conv["id"], description="clock")
+    done = services.tasks.wait(task["id"], timeout=10)
+    assert done["status"] == "done"
+    # A caller that waits for the task sees the thread message already present, not a moment later.
+    assert seen["messages"][-1]["meta"]["kind"] == "task_result"
+
+
 def test_failed_task_is_recorded(services):
     services.registry.register(
         _failing_spec("demo_fail")
