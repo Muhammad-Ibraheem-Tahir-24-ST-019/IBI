@@ -1,0 +1,7 @@
+{
+  "name": "notes",
+  "version": "1.0.0",
+  "description": "Example plugin: save, list and search short local notes.",
+  "author": "IBI contributors",
+  "entry": "plugin.py"
+}

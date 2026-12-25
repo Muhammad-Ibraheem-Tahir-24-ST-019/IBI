@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ibi-token" content="{{IBI_TOKEN}}">
+  <meta name="ibi-version" content="{{IBI_VERSION}}">
+  <meta name="color-scheme" content="light dark">
+  <title>IBI — Intelligent Personal Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="/static/assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/assets/icon-32.png">
+  <link rel="alternate icon" type="image/x-icon" href="/static/assets/favicon.ico">
+  <link rel="apple-touch-icon" href="/static/assets/icon-192.png">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="/static/assets/logo.svg" width="36" height="36" alt="">
+        <div class="brand-text">
+          <span class="brand-name">IBI</span>
+          <span class="brand-tag">Intelligent Personal Assistant</span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" title="Switch light/dark theme" aria-label="Switch light or dark theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav" aria-label="Sections">
+        <button class="nav-item active" type="button" data-view="chat" title="Chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 3z"/></svg>
+          <span>Chat</span>
+        </button>
+        <button class="nav-item" type="button" data-view="documents" title="Documents">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>
+          <span>Documents</span>
+        </button>
+        <button class="nav-item" type="button" data-view="reminders" title="Reminders">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <span>Reminders</span>
+        </button>
+        <button class="nav-item" type="button" data-view="activity" title="Activity and approvals">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Activity</span>
+          <span id="nav-approvals" class="badge hidden" aria-label="Pending approvals">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="history">
+        <div class="history-head">
+          <span class="section-label">Conversations</span>
+          <button id="new-chat" class="btn ghost small" type="button" title="Start a new conversation">+ New chat</button>
+        </div>
+        <ul id="conversation-list" class="conv-list" aria-label="Conversation history"></ul>
+      </div>
+
+      <div class="sidebar-foot">
+        <button id="model-pill" class="model-pill" type="button" title="Change the model in Settings">
+          <span class="dot" id="model-dot"></span>
+          <span class="model-pill-text" id="model-pill-text">Checking model…</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="view-title">Chat</h1>
+          <span id="topbar-sub" class="muted small"></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="approval-chip" class="chip warn hidden" type="button" title="Show pending approvals">Approval needed</button>
+          <a id="open-full" class="btn ghost small hidden" href="/" target="_blank" rel="noopener">Open full app</a>
+        </div>
+      </header>
+
+      <!-- ============================== CHAT ============================== -->
+      <section id="view-chat" class="view view-chat" aria-label="Chat">
+        <div id="messages" class="messages" tabindex="-1">
+          <div id="messages-inner" class="messages-inner"></div>
+        </div>
+        <div class="composer-wrap">
+          <form id="composer" class="composer" autocomplete="off">
+            <button type="button" id="mic-btn" class="icon-btn" title="Voice input (offline speech recognition)" aria-label="Record voice input">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </button>
+            <textarea id="composer-input" rows="1" placeholder="Ask IBI anything…" aria-label="Message"></textarea>
+            <button type="button" id="speak-btn" class="icon-btn" title="Speak replies aloud" aria-label="Toggle speaking replies" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
+            </button>
+            <button type="submit" id="send-btn" class="btn primary">Send</button>
+          </form>
+          <p class="composer-hint muted small">Enter to send · Shift+Enter for a new line · Terminal, browser, desktop and file-writing actions always ask for approval first.</p>
+        </div>
+      </section>
+
+      <!-- ============================ DOCUMENTS =========================== -->
+      <section id="view-documents" class="view hidden" aria-label="Documents">
+        <div class="view-inner">
+          <div class="card">
+            <div class="card-head">
+              <h2>Local document search</h2>
+              <span id="docs-stats" class="muted small"></span>
+            </div>
+            <p class="muted">IBI indexes text, Markdown, code, HTML, DOCX and PDF files from your document folders and can quote them with citations. Everything stays on this computer.</p>
+            <div class="row">
+              <button id="docs-index-roots" class="btn primary" type="button">Index document folders</button>
+              <input id="docs-index-path" type="text" placeholder="…or index a specific folder or file" aria-label="Folder or file to index">
+              <button id="docs-index-path-btn" class="btn" type="button">Index path</button>
+            </div>
+            <div id="docs-roots" class="muted small top-gap"></div>
+            <div id="docs-index-result" class="notice hidden" role="status"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Search documents</h2></div>
+            <form id="docs-search-form" class="row">
+              <input id="docs-search-input" type="search" placeholder="Search indexed documents…" aria-label="Search query">
+              <button class="btn primary" type="submit">Search</button>
+            </form>
+            <div id="docs-search-results" class="search-results" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Indexed documents</h2>
+              <button id="docs-clear" class="btn danger small" type="button">Remove all</button>
+            </div>
+            <div id="docs-list" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ REMINDERS =========================== -->
+      <section id="view-reminders" class="view hidden" aria-label="Reminders">
+        <div class="view-inner">
+          <div class="card">
+            <div class="card-head"><h2>New reminder</h2></div>
+            <form id="reminder-form" class="row" autocomplete="off">
+              <input id="reminder-text" type="text" placeholder="Remind me to…" aria-label="Reminder text" maxlength="500">
+              <input id="reminder-due" type="text" placeholder="in 10 minutes" aria-label="When (optional)" maxlength="80">
+              <button class="btn primary" type="submit">Add</button>
+            </form>
+            <p class="muted small top-gap">Due times like <code>in 15 minutes</code>, <code>tomorrow 9:00</code>, <code>2026-12-31 18:00</code> or <code>tonight</code> are understood. Reminders without a time are stored as notes.</p>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Reminders</h2>
+              <label class="check small"><input type="checkbox" id="reminders-show-done"> Show completed</label>
+            </div>
+            <div id="reminders-list" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================= ACTIVITY =========================== -->
+      <section id="view-activity" class="view hidden" aria-label="Activity">
+        <div class="view-inner">
+          <div class="card">
+            <div class="card-head">
+              <h2>Tasks &amp; approvals</h2>
+              <button id="tasks-refresh" class="btn ghost small" type="button">Refresh</button>
+            </div>
+            <p class="muted small">Actions that change your computer or touch the outside world wait here until you approve them.</p>
+            <div id="tasks-list" class="item-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Execution history</h2></div>
+            <div id="executions-list" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================= SETTINGS =========================== -->
+      <section id="view-settings" class="view hidden" aria-label="Settings">
+        <div class="view-inner">
+
+          <div class="card">
+            <div class="card-head"><h2>Model</h2><span id="model-status" class="muted small"></span></div>
+            <div class="row">
+              <select id="model-select" aria-label="Available models"></select>
+              <button id="model-refresh" class="btn" type="button">Refresh list</button>
+              <button id="model-apply" class="btn primary" type="button">Use model</button>
+            </div>
+            <div class="row top-gap">
+              <button id="model-unload" class="btn ghost" type="button">Unload models from memory</button>
+              <span id="model-unload-note" class="muted small"></span>
+            </div>
+            <p class="muted small top-gap">One model is kept in memory at a time. On 16 GB machines small models respond fastest: <code>qwen2.5:0.5b</code> (fastest), <code>qwen2.5:1.5b</code> (default balance), <code>llama3.2:1b</code>, <code>llama3.2:3b</code> (smarter, slower).</p>
+            <details class="sub">
+              <summary>Generation settings</summary>
+              <div class="grid">
+                <label class="field"><span>Context size (num_ctx)</span><input id="cfg-num-ctx" type="number" min="256" max="32768" step="256"></label>
+                <label class="field"><span>Max reply tokens (num_predict)</span><input id="cfg-num-predict" type="number" min="32" max="4096" step="32"></label>
+                <label class="field"><span>Temperature</span><input id="cfg-temperature" type="number" min="0" max="2" step="0.1"></label>
+                <label class="field"><span>Request timeout (seconds)</span><input id="cfg-timeout" type="number" min="1" max="600" step="5"></label>
+              </div>
+              <div class="row"><button id="model-params-save" class="btn" type="button">Save generation settings</button></div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Features &amp; privacy</h2></div>
+            <div class="toggles">
+              <label class="check"><input type="checkbox" id="cfg-local-only"> <span><strong>Local-only mode</strong> — block providers that are not on this computer</span></label>
+              <label class="check"><input type="checkbox" id="cfg-web-enabled"> <span><strong>Web tools</strong> — <code>web_search</code>, <code>web_fetch</code>, <code>weather</code></span></label>
+              <label class="check"><input type="checkbox" id="cfg-web-localhost"> <span>Allow <code>web_fetch</code> to reach localhost / private networks (off is safer)</span></label>
+              <label class="check"><input type="checkbox" id="cfg-terminal-enabled"> <span><strong>Terminal tools</strong> — run shell commands (asks for approval; destructive commands are always blocked)</span></label>
+              <label class="check"><input type="checkbox" id="cfg-browser-enabled"> <span><strong>Browser automation</strong> — Playwright headless browser (asks for approval)</span></label>
+              <label class="check"><input type="checkbox" id="cfg-rag-enabled"> <span><strong>Document search (RAG)</strong> — index local documents</span></label>
+              <label class="check"><input type="checkbox" id="cfg-rag-auto"> <span>Include matching document passages in every chat turn</span></label>
+              <label class="check"><input type="checkbox" id="cfg-rag-embeddings"> <span>Hybrid search with embeddings (loads a second small embedding model)</span></label>
+              <label class="check"><input type="checkbox" id="cfg-speech-enabled"> <span><strong>Voice mode</strong> — offline speech recognition and spoken replies, also usable from the CLI with <code>ibi transcribe</code> and <code>ibi speak</code></span></label>
+            </div>
+            <div class="row"><button id="features-save" class="btn primary" type="button">Save features</button></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Permissions</h2><span id="permissions-note" class="muted small"></span></div>
+            <p class="muted small"><strong>Allow</strong> runs without asking · <strong>Ask</strong> waits for your approval in Chat / Activity · <strong>Deny</strong> blocks the category. Destructive commands and dangerous paths are always blocked regardless of these settings.</p>
+            <div id="permissions-matrix" class="table-wrap"></div>
+            <div class="row"><button id="permissions-save" class="btn primary" type="button">Save permissions</button></div>
+            <details class="sub" id="tool-overrides">
+              <summary>Per-tool overrides</summary>
+              <div id="tool-overrides-list" class="table-wrap"></div>
+              <p class="muted small">Overrides are saved together with the category matrix (choose “Use category default” to clear an override).</p>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Providers &amp; API keys</h2></div>
+            <p class="muted small">Ollama runs locally and needs no key. OpenAI-compatible providers need an API key, which is stored only in <code>.env</code> inside IBI's home folder (never in <code>config.json</code>, logs or the browser) and is sent only to the provider you configure. With local-only mode on, non-local providers are blocked.</p>
+            <div id="providers-list" class="table-wrap"></div>
+            <details class="sub">
+              <summary>Add a provider</summary>
+              <form id="provider-form" class="grid" autocomplete="off">
+                <label class="field"><span>Name</span><input id="prov-name" type="text" placeholder="openrouter" pattern="[A-Za-z0-9_\-]{1,40}" required></label>
+                <label class="field"><span>Type</span><select id="prov-type"><option value="openai_compatible">OpenAI-compatible</option><option value="ollama">Ollama</option></select></label>
+                <label class="field"><span>Base URL</span><input id="prov-url" type="url" placeholder="https://openrouter.ai/api/v1" required></label>
+                <label class="field"><span>API key variable</span><input id="prov-keyenv" type="text" placeholder="OPENROUTER_API_KEY" pattern="[A-Z][A-Z0-9_]{1,63}"></label>
+                <div class="row"><button class="btn" type="submit">Add provider</button></div>
+              </form>
+            </details>
+            <h3 class="subhead">Stored secrets</h3>
+            <div id="secrets-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Voice</h2><span id="speech-status" class="muted small"></span></div>
+            <div class="grid">
+              <label class="field"><span>Text-to-speech engine</span>
+                <select id="cfg-tts-backend">
+                  <option value="auto">Auto (best available)</option>
+                  <option value="sapi">Windows SAPI (offline, built in)</option>
+                  <option value="piper">Piper (offline neural)</option>
+                  <option value="espeak-ng">espeak-ng</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+              <label class="field"><span>Voice name (optional)</span><input id="cfg-tts-voice" type="text" placeholder="e.g. Zira"></label>
+              <label class="field"><span>Speech rate (words per minute)</span><input id="cfg-tts-rate" type="number" min="80" max="350" step="10"></label>
+              <label class="field"><span>Speech recognition model</span>
+                <select id="cfg-stt-model">
+                  <option value="tiny.en">tiny.en (fastest, English)</option>
+                  <option value="base.en">base.en (better, English)</option>
+                  <option value="small.en">small.en (best, slower)</option>
+                  <option value="tiny">tiny (multilingual)</option>
+                  <option value="base">base (multilingual)</option>
+                </select>
+              </label>
+              <label class="field"><span>Recognition language</span><input id="cfg-stt-language" type="text" placeholder="en" maxlength="8"></label>
+              <label class="field"><span>Recognition CPU threads</span><input id="cfg-stt-threads" type="number" min="1" max="64"></label>
+            </div>
+            <div class="row"><button id="speech-save" class="btn primary" type="button">Save voice settings</button></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Workspace &amp; safety limits</h2></div>
+            <div class="grid">
+              <label class="field wide"><span>Workspace folder (files and terminal start here)</span><input id="cfg-workspace" type="text" spellcheck="false"></label>
+              <label class="field"><span>Terminal timeout (seconds)</span><input id="cfg-terminal-timeout" type="number" min="1" max="600"></label>
+              <label class="field"><span>Browser timeout (milliseconds)</span><input id="cfg-browser-timeout" type="number" min="500" max="120000" step="500"></label>
+              <label class="field"><span>Browser viewport width</span><input id="cfg-browser-width" type="number" min="320" max="7680"></label>
+              <label class="field"><span>Browser viewport height</span><input id="cfg-browser-height" type="number" min="240" max="4320"></label>
+            </div>
+            <div class="toggles">
+              <label class="check"><input type="checkbox" id="cfg-browser-headless"> <span>Run the automation browser headless (no window)</span></label>
+              <label class="check"><input type="checkbox" id="cfg-open-browser"> <span>Open the browser automatically when <code>ibi serve</code> starts</span></label>
+            </div>
+            <div class="row"><button id="safety-save" class="btn primary" type="button">Save workspace &amp; limits</button></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>MCP servers</h2><button id="mcp-reload" class="btn ghost small" type="button">Restart MCP tools</button></div>
+            <p class="muted small">Model Context Protocol servers add tools to IBI (over stdio). Their tools always ask for approval before running. Write <code>${SECRET_NAME}</code> in an environment value to pass a stored secret without saving it here.</p>
+            <div id="mcp-list" class="table-wrap"></div>
+            <details class="sub">
+              <summary>Add an MCP server</summary>
+              <form id="mcp-form" class="grid" autocomplete="off">
+                <label class="field"><span>Name</span><input id="mcp-name" type="text" placeholder="filesystem" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,39}" required></label>
+                <label class="field"><span>Command</span><input id="mcp-command" type="text" placeholder="npx" required></label>
+                <label class="field wide"><span>Arguments (one per line, or JSON array)</span><textarea id="mcp-args" rows="2" placeholder="-y&#10;@modelcontextprotocol/server-filesystem&#10;C:\Users\me\docs"></textarea></label>
+                <label class="field wide"><span>Environment (KEY=value per line, optional)</span><textarea id="mcp-env" rows="2" placeholder="API_KEY=${MY_API_KEY}"></textarea></label>
+                <label class="field"><span>Timeout (seconds)</span><input id="mcp-timeout" type="number" min="5" max="300" value="30"></label>
+                <div class="row"><button class="btn" type="submit">Add server</button></div>
+              </form>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Plugins</h2><span id="plugins-dirs" class="muted small"></span></div>
+            <p class="muted small">Plugins are Python folders with a <code>plugin.json</code> and a <code>plugin.py</code> exposing <code>setup(ctx)</code>. They are only imported after you enable them here. Plugins run with IBI's own permissions on your computer — only enable plugins you trust.</p>
+            <div id="plugins-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Browser extension &amp; API</h2></div>
+            <p class="muted small">The Chrome companion extension and other local tools connect to this server using the URL and token below. The token changes every time IBI starts unless you set <code>IBI_API_TOKEN</code>. Never share it — anyone with the token and access to this computer can control IBI.</p>
+            <div class="grid">
+              <label class="field wide"><span>Server URL</span><input id="api-url" type="text" readonly></label>
+              <label class="field wide"><span>API token (this session)</span>
+                <span class="row tight"><input id="api-token" type="password" readonly><button id="api-token-copy" class="btn small" type="button">Copy</button><button id="api-token-show" class="btn ghost small" type="button">Show</button></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>About IBI</h2></div>
+            <div id="about-info" class="muted small"></div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

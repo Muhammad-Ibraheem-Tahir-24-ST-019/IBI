@@ -1,37 +1,35 @@
-# Virtual Environment
-sara_env/
-venv/
-.env/
-
 # Python
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 *.egg-info/
-dist/
+.venv/
+venv/
 build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
 
-# Database (contains user conversation history)
+# IBI runtime data
+.ibi/
 *.db
-
-# Audio temp files
-temp_cmd.wav
-
-# Logs
+*.db-wal
+*.db-shm
 *.log
-*.txt
-!requirements.txt
+.env
 
-# Screenshots
-sara_screenshots/
+# Local models and generated media
+*.onnx
+*.wav
+*.mp4
 
-# IDE
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
 .vscode/
 .idea/
 *.swp
-*.swo
-
-# OS
-Thumbs.db
-.DS_Store
-desktop.ini
