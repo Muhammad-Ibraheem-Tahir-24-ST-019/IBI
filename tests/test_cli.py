@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import io
 import json
 import os
@@ -19,6 +20,7 @@ from ibi import __version__
 from ibi.cli import main
 from ibi.config import load_config
 from ibi.paths import get_paths
+from ibi.speech.stt import whisper_available
 from ibi.speech.tts import detect_backend
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -241,10 +243,23 @@ def test_doctor_reports_all_subsystems(capsys, tmp_path, fake_ollama):
     assert by_name["provider ollama"]["status"] == "ok"
     assert "Ollama 0.0.0-fake" in by_name["provider ollama"]["detail"]
     assert by_name["model"]["status"] == "ok" and "ollama/qwen2.5:1.5b ready" in by_name["model"]["detail"]
-    assert by_name["stt"]["status"] == "ok" and "faster-whisper" in by_name["stt"]["detail"]
+    # Optional extras report "ok" when installed and "warn" with an install hint when not,
+    # so this test gives the same verdict whether or not speech/browser/docs are present.
+    stt_ok, stt_detail = whisper_available()
+    assert by_name["stt"]["status"] == ("ok" if stt_ok else "warn")
+    assert "faster-whisper" in by_name["stt"]["detail"] and stt_detail in by_name["stt"]["detail"]
     assert by_name["web port"]["status"] == "ok"
-    assert by_name["browser automation"]["status"] == "ok"
-    assert by_name["PDF documents"]["status"] == "ok"
+    for label, module, hint in (
+        ("browser automation", "playwright", 'pip install "ibi-assistant[browser]"'),
+        ("PDF documents", "pypdf", 'pip install "ibi-assistant[docs]"'),
+        ("desktop widget", "tkinter", "python3-tk"),
+    ):
+        if importlib.util.find_spec(module) is not None:
+            assert by_name[label]["status"] == "ok", label
+            assert by_name[label]["detail"] == "available"
+        else:
+            assert by_name[label]["status"] == "warn", label
+            assert hint in by_name[label]["detail"]
 
     code, out, err = cli(capsys, home, "doctor")
     assert code == 0
