@@ -50,7 +50,7 @@ If you change `pyproject.toml` or add package data under `ibi/web/static/`, re-r
 These are the exact commands CI runs in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Run them before opening a pull request.
 
 ```bash
-# Automated tests (unit + integration; 270 tests, 268 pass and 2 skip on Windows)
+# Automated tests (unit + integration; 271 tests, 269 pass and 2 skip on Windows)
 python -m pytest -rs
 
 # A single file or test

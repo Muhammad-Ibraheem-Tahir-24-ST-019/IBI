@@ -79,7 +79,7 @@ scripts/                  install_windows.ps1, install_linux.sh
 examples/plugins/notes/   example plugin
 ```
 
-Roughly 10,500 lines of Python in `ibi/`, 4,000 lines of HTML/CSS/JS in the web UI and extension, and about 5,500 lines of tests (270 tests: 268 passed, 2 skipped on Windows).
+Roughly 10,500 lines of Python in `ibi/`, 4,000 lines of HTML/CSS/JS in the web UI and extension, and about 5,500 lines of tests (271 tests: 269 passed, 2 skipped on Windows).
 
 ## Services and process model
 

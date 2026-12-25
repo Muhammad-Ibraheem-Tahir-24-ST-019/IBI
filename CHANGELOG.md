@@ -6,6 +6,14 @@ All notable changes to IBI are documented here. The format follows [Keep a Chang
 
 Nothing yet.
 
+## [0.1.1] - 2026-12-26
+
+Patch release with one race fix.
+
+### Fixed
+
+- A task's conversation message is now written before the task is marked `done` or `failed`. Previously, a caller that waited for a task to finish (terminal chat after approval, API polling, tests) could see the task complete a moment before its result message appeared in the thread. Exposed by an intermittent `IndexError` in `tests/test_agent_tasks.py` on a busy Windows CI runner; covered by a new regression test. The suite is now 271 tests (269 passed, 2 skipped on Windows with all extras).
+
 ## [0.1.0] - 2026-12-26
 
 First public release. IBI 0.1.0 is a complete rewrite of the MIT-licensed S.A.R.A assistant (see [`UPSTREAM.md`](UPSTREAM.md)) for modest hardware: a Python standard-library core with optional extras, a local web UI, permissioned tools, and Windows/Linux install scripts.
@@ -80,5 +88,6 @@ First public release. IBI 0.1.0 is a complete rewrite of the MIT-licensed S.A.R.
 - Linux desktop actions, Piper/`espeak-ng` audio output, interactive desktop volume/brightness/media/typing, the Chrome extension inside a real Chrome profile, real microphone capture, cloud provider APIs, hybrid embeddings and third-party MCP servers were not exercised end to end. See the README's "Known limitations" section for the full list.
 - Not published to PyPI; no standalone installer; single-user local use only; no database migration system yet.
 
-[Unreleased]: https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/IBI/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/IBI/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/IBI/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/IBI/releases/tag/v0.1.0

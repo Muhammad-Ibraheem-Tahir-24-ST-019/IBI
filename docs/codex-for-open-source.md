@@ -9,6 +9,7 @@ This page is the factual record of what IBI is, where it comes from, what I buil
 | Project | **IBI — Intelligent Personal Assistant** |
 | Repository | <https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/IBI> (public, MIT) |
 | First release | 0.1.0, 2026-12-26 |
+| Current patch | 0.1.1, 2026-12-26 |
 | Maintainer | Muhammad Ibraheem Tahir (solo) |
 | Language | Python 3.10+ (core: standard library only), vanilla JavaScript/CSS, PowerShell, bash |
 | What it is | A local-first, permission-gated, modular AI assistant for modest hardware: chat with local models via Ollama, offline speech recognition and synthesis, local document search, browser/desktop/terminal automation, MCP, plugins, a local web UI, a Tk widget and a Chrome companion extension |
@@ -37,7 +38,7 @@ I am the sole author of everything in IBI that is not upstream history. Specific
 - **The local web UI** (~4,000 lines of hand-written HTML/CSS/JS with no framework and no build step): light and dark themes, chat with streaming and approval cards, conversation history, documents, reminders, activity/execution history, and the settings view (model, permissions matrix and per-tool overrides, providers and API keys, voice, workspace limits, MCP, plugins, extension token).
 - **The Chrome MV3 companion extension** ("IBI Companion"): popup chat with page/selection context, microphone dictation, spoken replies, approval cards, context menu and options page.
 - **The IBI logo and icon set**: a small original SVG mark (`ibi/web/static/assets/logo.svg`) and the PNG icons generated from it for the web UI (`ibi/web/static/assets/`), the Chrome extension (`extension/icons/`) and the widget. No third-party artwork was copied; the README badges are plain shields.io links.
-- **The automated test suite** (~5,500 lines, 270 tests: 268 passed and 2 platform-specific skips on Windows): unit and integration tests for every module, a fake Ollama/OpenAI-compatible HTTP server, a real Tk widget test, real-server web API tests, security-rule tests, MCP JSON-RPC tests and speech tests with synthetic audio.
+- **The automated test suite** (~5,500 lines, 271 tests: 269 passed and 2 platform-specific skips on Windows): unit and integration tests for every module, a fake Ollama/OpenAI-compatible HTTP server, a real Tk widget test, real-server web API tests, security-rule tests, MCP JSON-RPC tests and speech tests with synthetic audio.
 - **The benchmark probe and published results** (`benchmarks/perf_probe.py`, `benchmarks/RESULTS.md`, `benchmarks/results-2026-12-26.json`), measured on my development machine with a clear note that it is not the target hardware.
 - **Install scripts for Windows and Linux** (`scripts/install_windows.ps1`, `scripts/install_linux.sh`), **CI** (`.github/workflows/ci.yml`, Dependabot config), issue templates and PR template.
 - **Documentation**: `README.md`, `ARCHITECTURE.md`, `UPSTREAM.md`, `NOTICE`, `CHANGELOG.md`, `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.env.example`, `docs/installation.md`, `docs/configuration.md`, `docs/permissions.md`, `docs/plugins.md`, `docs/mcp.md`, `docs/hardware.md` and this page; plus the ten screenshots in `docs/screenshots/` captured from the running web UI.
@@ -47,7 +48,7 @@ I did **not** write the original S.A.R.A code, and I do not present IBI as entir
 
 ## 3. Improvements over the upstream
 
-| Area | S.A.R.A v5 (`15e3f53`) | IBI 0.1.0 |
+| Area | S.A.R.A v5 (`15e3f53`) | IBI 0.1.x |
 | --- | --- | --- |
 | Install footprint | PyQt5, PyTorch, openai-whisper, PyAudio, PyAutoGUI, psutil, pycaw and more (multi-GB) | Core installs **zero** third-party packages; speech, browser and PDF are optional extras with lazy imports |
 | Memory / CPU target | Desktop GPU-class assumptions | Tuned for a 5th-gen i7 / 16 GB / no dGPU: 39 MB idle process memory, 2–4k context, short replies, one model loaded at a time, deterministic fast path |
@@ -58,7 +59,7 @@ I did **not** write the original S.A.R.A code, and I do not present IBI as entir
 | Extensibility | None | MCP server (`ibi mcp serve`) and MCP client; plugin API with manifests and explicit enabling |
 | Documents | None | Local indexing (text, Markdown, code, HTML, DOCX, PDF) into SQLite FTS5 with RAG context and optional hybrid embeddings |
 | Persistence | Ad-hoc reminders table | SQLite for conversations, messages, tasks, executions, reminders and the document index |
-| Tests and quality gates | `test_llm.py` connectivity probe | 270 pytest tests (unit + integration; 268 pass, 2 skipped on Windows), ruff, bandit, pip-audit, JS syntax check, CI on Ubuntu and Windows with Python 3.10 and 3.12 |
+| Tests and quality gates | `test_llm.py` connectivity probe | 271 pytest tests (unit + integration; 269 pass, 2 skipped on Windows), ruff, bandit, pip-audit, JS syntax check, CI on Ubuntu and Windows with Python 3.10 and 3.12 |
 | Documentation | README with redirected download links | README, architecture, configuration, permissions, plugins, MCP, hardware guide, installation, security policy, contributing, code of conduct, changelog, roadmap, honest limitations, attribution records |
 | Provenance | README links rewritten to a ZIP | Complete lineage table, retained upstream history and copyright, explicit list of what was kept and removed |
 

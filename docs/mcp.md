@@ -19,7 +19,7 @@ The command reads JSON-RPC messages from stdin and writes responses to stdout. L
 
 | Method | Behaviour |
 | --- | --- |
-| `initialize` | Returns protocol version, `serverInfo` (`ibi`, 0.1.0), `instructions`, and the `tools` capability (`listChanged: false`). Negotiates the version: echoes the client's if it is one of `2025-06-18`, `2025-03-26`, `2024-11-05`, otherwise answers `2024-11-05`. |
+| `initialize` | Returns protocol version, `serverInfo` (`ibi`, 0.1.1), `instructions`, and the `tools` capability (`listChanged: false`). Negotiates the version: echoes the client's if it is one of `2025-06-18`, `2025-03-26`, `2024-11-05`, otherwise answers `2024-11-05`. |
 | `notifications/initialized` (and any notification without `id`) | Accepted silently; no reply. |
 | `ping` | Returns `{}`. |
 | `tools/list` | Returns the 32 built-in tools with their JSON Schema `inputSchema` and description. Plugins and configured client-side MCP servers are **not** started by `ibi mcp serve`, so their tools are not listed. |

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ibi-assistant"
-version = "0.1.0"
+version = "0.1.1"
 description = "IBI — Intelligent Personal Assistant: a local-first, modular AI assistant for modest hardware."
 readme = "README.md"
 license = { text = "MIT" }
