@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IBI Companion settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/icon128.png" alt="" width="40" height="40">
+        <div>
+          <h1>IBI Companion</h1>
+          <p class="sub">Connects this browser to your local IBI assistant.</p>
+        </div>
+      </header>
+
+      <form id="form" novalidate>
+        <label class="field">
+          <span>IBI server URL</span>
+          <input id="base-url" type="url" value="http://127.0.0.1:8765" spellcheck="false" autocomplete="off">
+          <small>Default is <code>http://127.0.0.1:8765</code>. Only localhost / 127.0.0.1 addresses are accepted.</small>
+        </label>
+
+        <label class="field">
+          <span>API token</span>
+          <input id="token" type="password" spellcheck="false" autocomplete="off" placeholder="Paste the token from IBI">
+          <small>In the IBI web UI open <strong>Settings → Browser extension &amp; API</strong> and copy the token. It changes every time IBI restarts unless you set a fixed one.</small>
+        </label>
+
+        <label class="check">
+          <input id="auto-speak" type="checkbox">
+          <span>Speak replies aloud (uses IBI's offline text-to-speech)</span>
+        </label>
+
+        <div class="row">
+          <button type="submit" class="primary">Save</button>
+          <button type="button" id="test">Test connection</button>
+        </div>
+        <p id="result" class="result" role="status"></p>
+      </form>
+
+      <p class="hint">The token is stored only in this browser profile's extension storage. IBI listens on your computer, so pages and questions are never sent to a third party.</p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

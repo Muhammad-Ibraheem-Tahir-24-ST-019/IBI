@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IBI Companion</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="top">
+      <img src="icons/icon48.png" alt="" class="logo" width="24" height="24">
+      <div class="brand">
+        <span class="name">IBI</span>
+        <span class="dot" id="status-dot"></span>
+        <span class="status" id="status-text">Connecting…</span>
+      </div>
+      <button id="new-chat" class="link-btn" type="button" title="Start a new conversation">New</button>
+      <button id="open-options" class="link-btn" type="button" title="Extension settings">Settings</button>
+    </header>
+
+    <main id="messages" class="messages" aria-live="polite"></main>
+
+    <footer class="composer">
+      <button id="page-btn" class="tool-btn" type="button" title="Ask about or summarize this page">Page</button>
+      <button id="mic-btn" class="tool-btn" type="button" title="Dictate a question (offline speech recognition)">Mic</button>
+      <input id="input" type="text" placeholder="Ask IBI…" autocomplete="off" maxlength="8000" aria-label="Message">
+      <button id="send-btn" class="send-btn" type="button">Send</button>
+    </footer>
+
+    <div id="toast" class="toast" role="alert" hidden></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
