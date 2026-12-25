@@ -55,7 +55,7 @@ Please give me a reasonable opportunity to fix the issue before publishing detai
 
 ## Known upstream risk: the ZIP linked from the old S.A.R.A README
 
-The README of the upstream fork IBI was forked from (`Orianagroovy128/Sara-the-ai-assistant`, commit `15e3f53`) redirects four links — the "OpenClaw" link, the official Ollama download link, a `git clone` command and the author's profile — to a file committed in that repository:
+The README of the upstream repository this project descends from (`Orianagroovy128/Sara-the-ai-assistant`, commit `6a0a77f`; the same README is carried in IBI's history at `15e3f53` without the ZIP) redirects four links — the "OpenClaw" link, the official Ollama download link, a `git clone` command and the author's profile — to a file committed in that repository (added in upstream commit `4c92f72`):
 
 ```text
 https://raw.githubusercontent.com/Orianagroovy128/Sara-the-ai-assistant/main/assets/assistant_Sara_ai_the_v2.4.zip

@@ -21,9 +21,9 @@ This page is the factual record of what IBI is, where it comes from, what I buil
 - **Name and lineage:** S.A.R.A — "Smart Autonomous Response Assistant", also described in its own README as "JARVIS-class voice-controlled AI desktop assistant".
 - **Original author:** Omkar Pednekar (`pednekaro365@gmail.com`), original commit `4ce2594` dated 2026-05-08 on the `Omkar-ai-25/Sara-the-ai-assistant` project.
 - **Licence:** MIT. The original `LICENSE` is retained (old and new copyright lines) and the full text is unchanged in substance; see `LICENSE` and `NOTICE`.
-- **Path to this repository:** `4ce2594` → `Orianagroovy128/Sara-the-ai-assistant` (a separate copy created 2026-05-12 with README changes and an added `assets/assistant_Sara_ai_the_v2.4.zip`) → `Muhammad-Ibraheem-Tahir-24-ST-019/Sara-the-ai-assistant` (a fork of that copy, commit `15e3f53` "Update README.md" by Orianagroovy128) → this project. Both upstream commits are ancestors of every commit in IBI.
-- **What the upstream was technically:** a single-file PyQt5 "holographic HUD" assistant (`sara.py`, ~1,300 lines, plus `build.py`) with `torch`, `openai-whisper`, `pyaudio`, `pyttsx3`, `pycaw`, `PyAutoGUI` and `requests` dependencies; a hard-coded "witty, sarcastic" JARVIS persona; wake word "sara"; Ollama plus a local "OpenClaw" gateway client on `127.0.0.1:18789`; PyAutoGUI automation with no permission layer; a SQLite reminder table; no tests beyond `test_llm.py` (a connectivity check); a README rewritten by the second upstream owner that redirected four links (the "OpenClaw" link, the official Ollama download link, a `git clone` command and the author's profile) to a ZIP file committed in the upstream repository.
-- **What was kept:** the MIT licence and copyright, the git history of both upstream commits, the product idea and feature scope (wake-word voice assistant, offline Whisper, local LLM, desktop control, reminders, weather, web search), and the local-first goal.
+- **Path to this repository:** `4ce2594` (Omkar Pednekar) → `Orianagroovy128/Sara-the-ai-assistant`: `7f7aaee` (a merge commit whose tree is identical to `4ce2594`), `4c92f72` (adds only `assets/assistant_Sara_ai_the_v2.4.zip`), `6a0a77f` "Update README.md" (points four README links at that ZIP; head of the upstream repository) → `Muhammad-Ibraheem-Tahir-24-ST-019/Sara-the-ai-assistant` (a GitHub fork of it with no commits of its own, so the same history and head `6a0a77f`; not modified) → this project. IBI's first commit is `4ce2594` unchanged (same hash). Its second commit, `15e3f53`, is a re-authored copy of `6a0a77f` — same author, dates, message, README change and every other file — with the ZIP left out. Because the tree differs, the hash differs: `15e3f53` is a new commit object that does not exist in either Sara repository on GitHub (the API returns 422 "No commit found"), and upstream's own hashes `7f7aaee`, `4c92f72`, `6a0a77f` are not in IBI's history. The two intermediate commits were omitted for exactly that reason: one changed nothing and the other only added the ZIP.
+- **What the upstream was technically:** a single-file PyQt5 "holographic HUD" assistant (`sara.py`, ~1,300 lines, plus `build.py`) with `torch`, `openai-whisper`, `pyaudio`, `pyttsx3`, `pycaw`, `PyAutoGUI` and `requests` dependencies; a hard-coded "witty, sarcastic" JARVIS persona; wake word "sara"; Ollama plus a local "OpenClaw" gateway client on `127.0.0.1:18789`; PyAutoGUI automation with no permission layer; a SQLite reminder table; no tests beyond `test_llm.py` (a connectivity check); and four README links that the second upstream owner pointed at a ZIP file committed in the upstream repository (`6a0a77f`).
+- **What was kept:** the MIT licence and copyright, the upstream git history as described above (the original root commit unchanged, upstream's README edit carried without the ZIP), the product idea and feature scope (wake-word voice assistant, offline Whisper, local LLM, desktop control, reminders, weather, web search), and the local-first goal.
 - **What was not kept:** all upstream application code. The legacy files (`sara.py`, `build.py`, `test_llm.py`, `setup.bat`, `sara_config.json`, `requirements.txt`, `assets/banner.png`) are removed from the working tree in a dedicated commit (`95fd0d5`) and remain readable at `15e3f53` in history. No code from them is imported, executed or redistributed in IBI. The S.A.R.A persona prompt and the OpenClaw gateway client were removed. The original Sara repository was not modified.
 - **Security issue found upstream:** the ZIP linked from the upstream README (`assets/assistant_Sara_ai_the_v2.4.zip`, about 467 KB) matches the pattern of a supply-chain lure. **It was never downloaded, extracted or executed as part of this work**, and it is not in IBI or its history. `UPSTREAM.md` and `SECURITY.md` warn about it in detail. The legacy code itself does not download or run the ZIP.
 
@@ -44,11 +44,11 @@ I am the sole author of everything in IBI that is not upstream history. Specific
 - **Documentation**: `README.md`, `ARCHITECTURE.md`, `UPSTREAM.md`, `NOTICE`, `CHANGELOG.md`, `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.env.example`, `docs/installation.md`, `docs/configuration.md`, `docs/permissions.md`, `docs/plugins.md`, `docs/mcp.md`, `docs/hardware.md` and this page; plus the ten screenshots in `docs/screenshots/` captured from the running web UI.
 - **The example plugin** (`examples/plugins/notes`).
 
-I did **not** write the original S.A.R.A code, and I do not present IBI as entirely original. The first two commits in the history belong to the upstream authors. This project has **no other contributors** at the time of writing, no stars, forks, downloads or users that I can claim, and no funding. I will not add numbers like these to the project unless they are real and verifiable.
+I did **not** write the original S.A.R.A code, and I do not present IBI as entirely original. The first two commits in the history carry upstream content and authors: `4ce2594` is the original S.A.R.A v5 commit by Omkar Pednekar, and `15e3f53` carries Orianagroovy128's README edit (re-committed here without the ZIP). This project has **no other contributors** at the time of writing, no stars, forks, downloads or users that I can claim, and no funding. I will not add numbers like these to the project unless they are real and verifiable.
 
 ## 3. Improvements over the upstream
 
-| Area | S.A.R.A v5 (`15e3f53`) | IBI 0.1.x |
+| Area | S.A.R.A v5 (legacy files at `15e3f53`) | IBI 0.1.x |
 | --- | --- | --- |
 | Install footprint | PyQt5, PyTorch, openai-whisper, PyAudio, PyAutoGUI, psutil, pycaw and more (multi-GB) | Core installs **zero** third-party packages; speech, browser and PDF are optional extras with lazy imports |
 | Memory / CPU target | Desktop GPU-class assumptions | Tuned for a 5th-gen i7 / 16 GB / no dGPU: 39 MB idle process memory, 2–4k context, short replies, one model loaded at a time, deterministic fast path |
@@ -96,9 +96,10 @@ The short version (full detail in [`../ROADMAP.md`](../ROADMAP.md)):
 ## 7. How to verify this statement
 
 ```bash
-git log --format="%h %an <%ae> %ad %s" --date=short      # upstream commits, then IBI commits
-git show --stat 4ce2594                                   # original S.A.R.A v5
-git show 15e3f53 -- README.md                             # the upstream README edit
+git log --format="%h %an <%ae> %ad %s" --date=short      # 4ce2594 and 15e3f53 (upstream content), then IBI commits
+git show --stat 4ce2594                                   # original S.A.R.A v5 (identical to the upstream root commit)
+git show 15e3f53 -- README.md                             # the upstream README edit (same diff as upstream 4ce2594..6a0a77f)
+git ls-tree 15e3f53 assets/                               # only banner.png; upstream's ZIP file is not in this repository
 git show 95fd0d5 --stat                                   # legacy files removed, kept in history
 git diff --stat 15e3f53..HEAD                             # scope of the rewrite
 python -m pytest -q                                       # automated tests

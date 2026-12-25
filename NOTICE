@@ -10,12 +10,20 @@ Original project and code
                  assistant", 2026-05-08)
   License    : MIT License (retained in LICENSE)
 
-Source repository this project was forked from
+Source repository this work started from
   Fork       : https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/Sara-the-ai-assistant
-  Parent     : https://github.com/Orianagroovy128/Sara-the-ai-assistant
+  Upstream   : https://github.com/Orianagroovy128/Sara-the-ai-assistant
+  Upstream history (head 6a0a77f):
+    4ce2594  Omkar Pednekar      S.A.R.A v5 (original code, 2026-05-08)
+    7f7aaee  Orianagroovy128     merge commit, no content change (2026-05-14)
+    4c92f72  Orianagroovy128     adds assets/assistant_Sara_ai_the_v2.4.zip (2026-05-14)
+    6a0a77f  Orianagroovy128     Update README.md (2026-10-12)
   History kept in this repository:
-    4ce2594  Omkar Pednekar      S.A.R.A v5 (original code)
-    15e3f53  Orianagroovy128     Update README.md (2026-10-12)
+    4ce2594  Omkar Pednekar      S.A.R.A v5 (identical upstream root commit)
+    15e3f53  Orianagroovy128     Update README.md (2026-10-12) - the content of
+                                 upstream 6a0a77f re-committed without the ZIP
+                                 file, which is not part of this repository or
+                                 its history (so this hash differs from upstream's)
 
 The upstream copyright notice and permission notice are retained in LICENSE
 and apply to the parts of this repository that come from S.A.R.A, including

@@ -237,7 +237,7 @@ Contributions are welcome — bug reports, documentation fixes and focused pull 
 
 MIT. See [`LICENSE`](LICENSE).
 
-IBI started as a fork of the MIT-licensed **S.A.R.A — Smart Autonomous Response Assistant** by Omkar Pednekar. The original git history (`4ce2594`, `15e3f53`), copyright notice and attribution are preserved; the S.A.R.A code itself has been replaced by a new implementation. [`NOTICE`](NOTICE) and [`UPSTREAM.md`](UPSTREAM.md) record exactly what was kept, what was replaced and how to verify it from the git history.
+IBI started from the MIT-licensed **S.A.R.A — Smart Autonomous Response Assistant** by Omkar Pednekar. The original git history (`4ce2594`, `15e3f53`), copyright notice and attribution are preserved: `4ce2594` is the exact upstream root commit, and upstream's final README edit (`6a0a77f`) is carried as `15e3f53` with the ZIP file it links to left out. The S.A.R.A code itself has been replaced by a new implementation. [`NOTICE`](NOTICE) and [`UPSTREAM.md`](UPSTREAM.md) record exactly what was kept, what was replaced and how to verify it from the git history.
 
 ## Maintainer
 

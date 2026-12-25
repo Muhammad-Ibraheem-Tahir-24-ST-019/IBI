@@ -10,21 +10,34 @@ about provenance or licensing.
 
 | Step | Repository | Commit | Author | Date | What it is |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Original S.A.R.A project (`Omkar-ai-25/Sara-the-ai-assistant` per the legacy README) | `4ce2594` — "🤖 S.A.R.A v5 — JARVIS-class voice-controlled AI desktop assistant" | Omkar Pednekar <pednekaro365@gmail.com> | 2026-05-08 | Original MIT-licensed implementation: `sara.py`, `build.py`, `test_llm.py`, `setup.bat`, `sara_config.json`, `requirements.txt`, `assets/banner.png`, `README.md` |
-| 2 | `Orianagroovy128/Sara-the-ai-assistant` (not a GitHub fork; created 2026-05-12) | `7f7aaee`, `4c92f72` (merges, 2026-05-14), `6a0a77f` ("Update README.md", 2026-10-12) | Orianagroovy128 | 2026-05-14 / 2026-10-12 | Same S.A.R.A code plus a rewritten README, a `assets/assistant_Sara_ai_the_v2.4.zip` file and a README edit that points four links at that ZIP |
-| 3 | `Muhammad-Ibraheem-Tahir-24-ST-019/Sara-the-ai-assistant` (GitHub fork of step 2, created 2026-12-22) | `15e3f53` — "Update README.md" | Orianagroovy128 | 2026-10-12 | The fork this work started from. Its history is `4ce2594 → 15e3f53`; the README at `15e3f53` is the same 17 KB README as in step 2 (blob `442c080`) |
-| 4 | `Muhammad-Ibraheem-Tahir-24-ST-019/IBI` (this repository) | commits after `15e3f53` | Muhammad Ibraheem Tahir | 2026-12-25 / 2026-12-26 | Complete rewrite: the IBI package, web UI, CLI, tests, documentation and automation |
+| 1 | `Orianagroovy128/Sara-the-ai-assistant` (the upstream repository; the legacy README names `Omkar-ai-25/Sara-the-ai-assistant` as the project) | `4ce2594` — "🤖 S.A.R.A v5 — JARVIS-class voice-controlled AI desktop assistant" (root commit) | Omkar Pednekar <pednekaro365@gmail.com> | 2026-05-08 | Original MIT-licensed implementation: `sara.py`, `build.py`, `test_llm.py`, `setup.bat`, `sara_config.json`, `requirements.txt`, `assets/banner.png`, `README.md` |
+| 2 | `Orianagroovy128/Sara-the-ai-assistant` | `7f7aaee` (2026-05-14) | Orianagroovy128 | 2026-05-14 | Merge commit with a single parent (`4ce2594`) and the same tree as `4ce2594`: no content change |
+| 3 | `Orianagroovy128/Sara-the-ai-assistant` | `4c92f72` (2026-05-14) | Orianagroovy128 | 2026-05-14 | Merge commit that adds only `assets/assistant_Sara_ai_the_v2.4.zip` (blob `72004de`, 467,443 bytes) |
+| 4 | `Orianagroovy128/Sara-the-ai-assistant` | `6a0a77f` — "Update README.md" (head of the upstream repository) | Orianagroovy128 | 2026-10-12 | Rewrites four links in `README.md` (now blob `442c080`, 17,066 bytes) to point at that ZIP |
+| 5 | `Muhammad-Ibraheem-Tahir-24-ST-019/Sara-the-ai-assistant` (GitHub fork of step 4, created 2026-12-22) | `6a0a77f` — the same history as steps 1–4 | Omkar Pednekar, Orianagroovy128 | 2026-05-08 / 2026-10-12 | The repository this work was forked from. It has no commits of its own; it was not modified |
+| 6 | `Muhammad-Ibraheem-Tahir-24-ST-019/IBI` (this repository) | `4ce2594` (identical commit), `15e3f53` (re-authored copy of `6a0a77f` without the ZIP), then the IBI commits | Omkar Pednekar (`4ce2594`); Orianagroovy128 (`15e3f53`, re-committed); Muhammad Ibraheem Tahir (after `15e3f53`) | 2026-12-25 / 2026-12-26 | Complete rewrite: the IBI package, web UI, CLI, tests, documentation and automation |
 
-Both upstream commits (`4ce2594` and `15e3f53`) are ancestors of every IBI
-commit, so the original history, author names and dates remain visible in
-`git log`. The original Sara repository was not modified.
+IBI's first commit, `4ce2594`, is the exact upstream root commit (same hash,
+same author and date, same tree). Its second commit, `15e3f53`, carries the
+content of upstream `6a0a77f` — the same author, dates, message and README
+change (blob `442c080`) — but its tree is `6a0a77f`'s tree minus
+`assets/assistant_Sara_ai_the_v2.4.zip`. Because the tree differs its hash
+differs, so `15e3f53` is a new commit object, not upstream's `6a0a77f`; the
+GitHub API returns 422 "No commit found" for it in the Sara repositories. Two
+intermediate upstream commits are not carried: `7f7aaee` changed nothing and
+`4c92f72` only added the ZIP. Every other upstream file is identical at
+`15e3f53` and at `6a0a77f`, and the ZIP's bytes never enter this repository or
+its history. Upstream's own hashes (`7f7aaee`, `4c92f72`, `6a0a77f`) can be
+inspected in `Orianagroovy128/Sara-the-ai-assistant`. The original Sara
+repository was not modified.
 
 ## What was kept from S.A.R.A
 
 - **The licence and copyright notice.** S.A.R.A is MIT-licensed; `LICENSE`
   keeps Omkar Pednekar's copyright line next to the new one, and both the old
   and the new permission notice apply.
-- **The git history** (`4ce2594`, `15e3f53`) as described above.
+- **The git history** (`4ce2594` unchanged, and the content of upstream
+  `6a0a77f` as `15e3f53` without the ZIP) as described above.
 - **The product idea and feature scope**: a voice-first desktop assistant that
   listens for a wake word, transcribes speech offline with Whisper, talks to a
   local LLM (Ollama), controls common desktop actions (apps, volume, media,
@@ -60,22 +73,24 @@ gateway client was carried over.
 
 ## Security note: the ZIP file linked from the upstream README
 
-The README at `15e3f53` (and in `Orianagroovy128/Sara-the-ai-assistant`)
-advertises "OpenClaw" and redirects four links — the OpenClaw link, the Ollama
-download link, a `git clone` command and the author's GitHub profile — to
+The README at `15e3f53` (the same file as the README at upstream `6a0a77f`,
+blob `442c080`) advertises "OpenClaw" and redirects four links — the OpenClaw
+link, the Ollama download link, a `git clone` command and the author's GitHub
+profile — to
 
 ```
 https://raw.githubusercontent.com/Orianagroovy128/Sara-the-ai-assistant/main/assets/assistant_Sara_ai_the_v2.4.zip
 ```
 
 That file exists in the upstream repository (`assets/assistant_Sara_ai_the_v2.4.zip`,
-about 467 KB according to the GitHub contents API). A virtual environment ZIP
-served as raw GitHub content, with the official Ollama download link and a
-`git clone` command rewritten to point at it, matches the pattern of a
-supply-chain lure.
+blob `72004de`, 467,443 bytes, added in upstream commit `4c92f72`). A virtual
+environment ZIP served as raw GitHub content, with the official Ollama download
+link and a `git clone` command rewritten to point at it, matches the pattern of
+a supply-chain lure.
 
 - **IBI never downloaded, extracted, imported or executed that ZIP**, and the
-  file is not present in this repository or in its git history.
+  file is not present in this repository or in its git history. Upstream's
+  `4c92f72` (the commit that adds it) is not part of IBI's history either.
 - The legacy Python code at `4ce2594` does **not** download or launch the ZIP.
   Its "OpenClaw" references are an HTTP client for a local gateway
   (`http://127.0.0.1:18789/v1/...`, optional bearer token). That client was
@@ -110,9 +125,20 @@ for the maintainer statement):
 
 ```bash
 git log --format="%h %an <%ae> %ad %s" --date=short   # 4ce2594 and 15e3f53 are the first two commits
-git show --stat 4ce2594                               # original S.A.R.A v5 files
-git show 15e3f53 -- README.md                         # the four-line upstream README edit
+git show --stat 4ce2594                               # original S.A.R.A v5 files (upstream root commit, same hash)
+git show 15e3f53 -- README.md                         # the four-link upstream README edit
+git ls-tree 15e3f53 assets/                           # only banner.png; the upstream ZIP is not here
+git rev-list --objects --all | grep -i '\.zip' || echo "no ZIP objects in this repository"
 git diff --stat 15e3f53..HEAD                         # everything IBI changed
+```
+
+To compare with the upstream repository itself:
+
+```bash
+git clone --bare https://github.com/Orianagroovy128/Sara-the-ai-assistant.git sara-upstream.git
+git -C sara-upstream.git log --format="%h %T %an %ad %s" --date=short  # 4ce2594, 7f7aaee, 4c92f72, 6a0a77f
+git -C sara-upstream.git diff 4ce2594 6a0a77f -- README.md             # same change as `git show 15e3f53 -- README.md`
+git -C sara-upstream.git ls-tree 6a0a77f assets/                       # banner.png and the ZIP; 15e3f53 exists only in IBI
 ```
 
 ## Attribution obligations

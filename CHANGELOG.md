@@ -4,7 +4,9 @@ All notable changes to IBI are documented here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
-Nothing yet.
+### Documentation
+
+- Corrected the upstream lineage in `UPSTREAM.md`, `NOTICE`, `README.md`, `SECURITY.md` and `docs/codex-for-open-source.md`. The upstream repository's history is `4ce2594 → 7f7aaee → 4c92f72 → 6a0a77f`; `15e3f53` in this repository is a re-authored copy of upstream `6a0a77f` without the ZIP file (same author, dates, message, README change and every other file), so its hash differs from upstream's and `7f7aaee`, `4c92f72`, `6a0a77f` do not appear in IBI's history. No code, behaviour or release content changed.
 
 ## [0.1.1] - 2026-12-26
 
@@ -73,7 +75,7 @@ First public release. IBI 0.1.0 is a complete rewrite of the MIT-licensed S.A.R.
 
 ### Removed
 
-- Legacy S.A.R.A files (`sara.py`, `build.py`, `test_llm.py`, `setup.bat`, `sara_config.json`, `requirements.txt`, `assets/banner.png`) from the working tree. They remain available in git history at `15e3f53`.
+- Legacy S.A.R.A files (`sara.py`, `build.py`, `test_llm.py`, `setup.bat`, `sara_config.json`, `requirements.txt`, `assets/banner.png`) from the working tree. They remain available in git history at `15e3f53` (this repository's copy of upstream `6a0a77f` without the ZIP).
 
 ### Security
 
