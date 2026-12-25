@@ -1,0 +1,26 @@
+IBI — Intelligent Personal Assistant
+=====================================
+
+IBI is an independent open-source project: a rewrite of the MIT-licensed
+"S.A.R.A — Smart Autonomous Response Assistant" project for modest hardware.
+
+Original project and code
+  Author     : Omkar Pednekar <pednekaro365@gmail.com>
+  First commit: 4ce2594 ("S.A.R.A v5 — JARVIS-class voice-controlled AI desktop
+                 assistant", 2026-05-08)
+  License    : MIT License (retained in LICENSE)
+
+Source repository this project was forked from
+  Fork       : https://github.com/Muhammad-Ibraheem-Tahir-24-ST-019/Sara-the-ai-assistant
+  Parent     : https://github.com/Orianagroovy128/Sara-the-ai-assistant
+  History kept in this repository:
+    4ce2594  Omkar Pednekar      S.A.R.A v5 (original code)
+    15e3f53  Orianagroovy128     Update README.md (2026-10-12)
+
+The upstream copyright notice and permission notice are retained in LICENSE
+and apply to the parts of this repository that come from S.A.R.A, including
+its preserved git history. New code, documentation and assets are copyright
+(c) 2026 Muhammad Ibraheem Tahir and are released under the same MIT License.
+
+See UPSTREAM.md for what was kept, what was replaced and a security note about
+a ZIP file linked from the upstream README that IBI does not use.
